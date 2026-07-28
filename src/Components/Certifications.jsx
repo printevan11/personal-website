@@ -89,8 +89,8 @@ export default function Certifications() {
                     </span>
                   </div>
                   
-                  {/* Category Pill */}
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg glass-card border border-blue-500/20 text-[10px] font-bold text-white shadow-md font-mono">
+                  {/* Category Pill Overlay - Fixed Dark Backdrop Glass container */}
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-white/20 backdrop-blur-md text-[10px] font-bold text-white shadow-lg font-mono">
                     {cert.badge}
                   </div>
                 </div>

@@ -146,8 +146,8 @@ export default function Front() {
 
             {/* Location & Socials */}
             <div className="flex flex-wrap items-center justify-between gap-6 pt-4 border-t border-slate-300/60 dark:border-blue-500/10">
-              <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 glass-card px-3 py-1.5 rounded-lg border border-blue-500/10 font-mono">
-                <MapPin size={14} className="text-blue-600 dark:text-blue-400" />
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200 glass-card px-3.5 py-2 rounded-xl border border-blue-500/20 font-mono shadow-sm">
+                <MapPin size={14} className="text-blue-600 dark:text-blue-400 shrink-0" />
                 <span>Lucena City, Philippines</span>
               </div>
 
@@ -213,14 +213,16 @@ export default function Front() {
                   alt="Evan Roi Tabar"
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 dark:from-slate-950/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
 
-                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl glass-card border border-blue-500/20 flex items-center justify-between">
+                {/* Dark Backdrop Glass Overlay Badge over photo */}
+                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-950/85 border border-white/20 backdrop-blur-md flex items-center justify-between shadow-lg shadow-black/40">
                   <div>
                     <h3 className="text-xs font-bold font-sans text-white">Evan Roi Tabar</h3>
-                    <p className="text-[10px] text-blue-300 font-mono">UI/UX & Web Developer</p>
+                    <p className="text-[10px] text-blue-300 font-mono font-medium">UI/UX & Web Developer</p>
                   </div>
-                  <div className="px-2 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/30 text-[10px] font-bold text-emerald-400 font-mono">
+                  <div className="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-bold text-emerald-400 font-mono flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     Online
                   </div>
                 </div>

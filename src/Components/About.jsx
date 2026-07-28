@@ -50,8 +50,9 @@ export default function About() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
 
-              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl glass-card border border-blue-500/20 flex items-center justify-between text-xs font-mono text-white">
-                <span className="font-medium">Lucena City, Philippines</span>
+              {/* Dark Glass Overlay Badge on Image */}
+              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-slate-950/85 border border-white/20 backdrop-blur-md flex items-center justify-between text-xs font-mono text-white shadow-lg">
+                <span className="font-semibold text-white">Lucena City, Philippines</span>
                 <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Active

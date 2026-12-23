@@ -1,159 +1,348 @@
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Sparkles, Sun, Moon } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ArrowUpRight,
+  Sun,
+  Moon,
+  MapPin,
+  FileDown,
+  Github,
+  Figma,
+  Palette,
+} from 'lucide-react';
 
-export default function Navbar({ mobileMenuOpen, setMobileMenuOpen, activeSection, darkMode, setDarkMode }) {
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Certifications', href: '#certifications' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Work', href: '#work' },
-    { name: 'Contact', href: '#contact' },
-  ];
+function FacebookIcon({ className = 'w-3.5 h-3.5' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+const navLinks = [
+  { id: 'overview', index: '00', name: 'Overview', href: '#overview' },
+  { id: 'about', index: '01', name: 'About', href: '#about' },
+  { id: 'skills', index: '02', name: 'Skills', href: '#skills' },
+  { id: 'certifications', index: '03', name: 'Credentials', href: '#certifications' },
+  { id: 'experience', index: '04', name: 'Experience', href: '#experience' },
+  { id: 'work', index: '05', name: 'Work', href: '#work' },
+  { id: 'behance', index: '06', name: 'Behance', href: '#behance' },
+  { id: 'contact', index: '07', name: 'Contact', href: '#contact' },
+];
+
+const socialLinks = [
+  { name: 'GitHub', url: 'https://github.com/printevan11', Icon: Github },
+  { name: 'Behance', url: 'https://www.behance.net/evanroitabar1', Icon: Palette },
+  { name: 'Facebook', url: 'https://facebook.com', Icon: FacebookIcon },
+  { name: 'Figma', url: 'https://figma.com', Icon: Figma },
+];
+
+export default function Navbar({
+  mobileMenuOpen,
+  setMobileMenuOpen,
+  activeSection,
+  darkMode,
+  setDarkMode,
+}) {
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen, setMobileMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 px-4 md:px-8 py-4 transition-all duration-300">
-      <nav className="max-w-6xl mx-auto glass-nav rounded-2xl px-5 py-3 flex items-center justify-between shadow-lg">
-        {/* Brand Logo & Status */}
-        <a href="#" className="flex items-center gap-3 group">
-          <div className="px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 group-hover:border-blue-500/40 transition-all duration-300 shadow-sm">
-            <span className="text-base font-black tracking-wider text-blue-600 dark:text-blue-400 group-hover:text-blue-500 transition-colors font-mono">
-              &lt;ERT /&gt;
-            </span>
-          </div>
-          <div className="hidden sm:flex flex-col">
-            <span className="text-xs font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors font-sans">
-              Evan Roi Tabar
-            </span>
-            <span className="text-[10px] text-slate-600 dark:text-slate-400 flex items-center gap-1.5 font-mono font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-              Available for Q3/Q4
-            </span>
-          </div>
-        </a>
+    <>
+      {/* ── Desktop Sticky Workspace Sidebar ── */}
+      <aside className="hidden lg:flex lg:flex-col lg:justify-between lg:w-[228px] lg:shrink-0 lg:sticky lg:top-0 lg:h-screen py-10 pr-7 border-r border-[var(--border)] select-none">
+        <div className="space-y-8">
+          {/* Identity Block */}
+          <a href="#overview" className="block group space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg overflow-hidden border border-[var(--border)] shrink-0 bg-[var(--bg-subtle)]">
+                <img
+                  src="/assets/profile.jpg"
+                  alt="Evan Roi Tabar"
+                  className="w-full h-full object-cover icon-mono"
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--fg)] truncate group-hover:opacity-80 transition-opacity">
+                  Evan Roi Tabar
+                </div>
+                <div className="text-[11px] font-mono text-[var(--fg-muted)] truncate">
+                  Frontend & UI/UX
+                </div>
+              </div>
+            </div>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-1 p-1.5 rounded-xl bg-slate-200/50 dark:bg-blue-500/10 border border-slate-300/40 dark:border-blue-500/15">
-          {navLinks.map((link) => {
-            const sectionId = link.name.toLowerCase();
-            const isActive = activeSection === sectionId;
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`relative px-4 py-1.5 text-xs font-semibold transition-colors rounded-lg font-sans ${
-                  isActive
-                    ? 'text-blue-600 dark:text-blue-300'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavbarSection"
-                    className="absolute inset-0 bg-blue-600/10 dark:bg-blue-500/25 border border-blue-500/30 rounded-lg shadow-sm"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">
-                  {link.name}
+            <div className="space-y-1.5 pt-1 text-[11px] font-mono text-[var(--fg-muted)]">
+              <div className="flex items-center gap-1.5">
+                <span className="relative flex h-1.5 w-1.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 </span>
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Desktop CTA, CV Download & Theme Toggle */}
-        <div className="hidden md:flex items-center gap-3">
-          {/* Theme Toggle Button */}
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="p-2 rounded-xl bg-slate-200/70 hover:bg-slate-300/70 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-blue-500/20 text-slate-800 dark:text-blue-400 transition-all duration-300 flex items-center justify-center hover:scale-105 shadow-sm"
-            title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            aria-label="Toggle Theme"
-          >
-            {darkMode ? (
-              <Sun className="w-4 h-4 text-amber-400 transition-transform hover:rotate-45" />
-            ) : (
-              <Moon className="w-4 h-4 text-blue-600 transition-transform hover:-rotate-12" />
-            )}
-          </button>
-
-          <a
-            href="/resume/TABAR-EVANROI_CV.pdf"
-            download="TABAR-EVANROI_CV.pdf"
-            className="group relative inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all duration-300 shadow-md shadow-blue-600/25 hover:shadow-blue-600/40 hover:-translate-y-0.5 font-mono"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-blue-200 group-hover:rotate-12 transition-transform" />
-            <span>Download CV</span>
-            <ArrowUpRight className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <span className="text-[var(--fg-secondary)]">Available for Q3/Q4</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <MapPin className="w-3 h-3 shrink-0 opacity-70" />
+                <span>Lucena City, PH</span>
+              </div>
+            </div>
           </a>
-        </div>
 
-        {/* Mobile Toggle & Theme Button */}
-        <div className="md:hidden flex items-center gap-2">
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 border border-slate-300 dark:border-blue-500/20 text-slate-800 dark:text-blue-400"
-            aria-label="Toggle Theme"
-          >
-            {darkMode ? <Sun size={18} className="text-amber-400" /> : <Moon size={18} className="text-blue-600" />}
-          </button>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 border border-slate-300 dark:border-blue-500/20 text-slate-800 dark:text-blue-400 transition-colors"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden mt-3 max-w-6xl mx-auto glass-card rounded-2xl p-5 border border-slate-200 dark:border-blue-500/20 shadow-2xl space-y-4 font-sans"
-          >
-            <div className="flex flex-col gap-1">
-              {navLinks.map((link) => {
-                const sectionId = link.name.toLowerCase();
-                const isActive = activeSection === sectionId;
-                return (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-between ${
-                      isActive
-                        ? 'bg-blue-500/15 text-blue-600 dark:text-blue-300 border border-blue-500/30'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
-                    }`}
-                  >
+          {/* Navigation Index */}
+          <nav aria-label="Primary navigation" className="space-y-0.5">
+            <div className="mono-label px-2.5 pb-2">Index</div>
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  className={`relative flex items-center justify-between px-2.5 py-1.5 rounded-md text-[12.5px] transition-colors ${
+                    isActive
+                      ? 'text-[var(--fg)] font-medium'
+                      : 'text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)]'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="sidebarActiveNav"
+                      className="absolute inset-0 rounded-md bg-[var(--bg-elevated)] border border-[var(--border)]"
+                      transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2.5">
+                    <span
+                      className={`font-mono text-[10px] tabular-nums transition-colors ${
+                        isActive ? 'text-[var(--fg)]' : 'text-[var(--fg-muted)]'
+                      }`}
+                    >
+                      {link.index}
+                    </span>
                     <span>{link.name}</span>
-                    {isActive && <div className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />}
-                  </a>
-                );
-              })}
+                  </span>
+                  {isActive && (
+                    <span className="relative z-10 w-1 h-1 rounded-full bg-[var(--fg)]" />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Bottom Workspace Utilities */}
+        <div className="space-y-4">
+          {/* Reading Progress Hairline */}
+          <div className="space-y-1.5 px-1">
+            <div className="flex items-center justify-between text-[10px] font-mono text-[var(--fg-muted)] tabular-nums">
+              <span>scroll</span>
+              <span>{Math.round(scrollProgress)}%</span>
+            </div>
+            <div className="h-[1px] w-full bg-[var(--border)] overflow-hidden">
+              <div
+                className="h-full bg-[var(--fg)] transition-[width] duration-150 ease-out"
+                style={{ width: `${scrollProgress}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Download CV */}
+          <a
+            href="/resume/Evan_Roi_Tabar_ATS_Resume.pdf"
+            download="Evan_Roi_Tabar_ATS_Resume.pdf"
+            className="btn-mono-secondary w-full py-1.5 px-2.5 rounded-md text-[11.5px] font-mono justify-between group"
+          >
+            <span className="flex items-center gap-1.5">
+              <FileDown className="w-3.5 h-3.5 text-[var(--fg-muted)] group-hover:text-[var(--fg)] transition-colors" />
+              <span>Resume / CV</span>
+            </span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[var(--fg-muted)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--fg)] transition-all" />
+          </a>
+
+          {/* Socials + Theme Switch */}
+          <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+            <div className="flex items-center gap-1">
+              {socialLinks.map(({ name, url, Icon }) => (
+                <a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={name}
+                  aria-label={name}
+                  className="w-7 h-7 rounded-md flex items-center justify-center text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] border border-transparent hover:border-[var(--border)] transition-all"
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                </a>
+              ))}
             </div>
 
-            <div className="pt-3 border-t border-slate-200 dark:border-blue-500/10 flex flex-col gap-3">
-              <a
-                href="/resume/TABAR-EVANROI_CV.pdf"
-                download="TABAR-EVANROI_CV.pdf"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-lg shadow-blue-600/30 transition-all font-mono"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Download Resume / CV</span>
-              </a>
+            <button
+              type="button"
+              onClick={() => setDarkMode(!darkMode)}
+              className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md text-[10.5px] font-mono text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] border border-[var(--border)] transition-colors cursor-pointer"
+              title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {darkMode ? <Sun className="w-3 h-3" /> : <Moon className="w-3 h-3" />}
+              <span>{darkMode ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* ── Mobile / Tablet Minimal Top Header ── */}
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-40 border-b border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur-md">
+        <div className="h-14 px-5 flex items-center justify-between">
+          <a href="#overview" className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-md overflow-hidden border border-[var(--border)] shrink-0">
+              <img
+                src="/assets/profile.jpg"
+                alt="Evan Roi Tabar"
+                className="w-full h-full object-cover icon-mono"
+              />
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+            <div className="flex items-center gap-2">
+              <span className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--fg)]">
+                Evan Roi Tabar
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Available for Q3/Q4" />
+            </div>
+          </a>
+
+          <div className="flex items-center gap-1.5">
+            <a
+              href="/resume/Evan_Roi_Tabar_ATS_Resume.pdf"
+              download="Evan_Roi_Tabar_ATS_Resume.pdf"
+              aria-label="Download CV"
+              className="h-8 px-2.5 rounded-md border border-[var(--border)] text-[11px] font-mono text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] inline-flex items-center gap-1 transition-colors"
+            >
+              <span>CV</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setDarkMode(!darkMode)}
+              className="w-8 h-8 rounded-md border border-[var(--border)] text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] flex items-center justify-center transition-colors"
+              aria-label="Toggle theme"
+            >
+              {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="w-8 h-8 rounded-md border border-[var(--border)] text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] flex items-center justify-center transition-colors"
+              aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Hairline Scroll Progress */}
+        <div className="h-[1px] w-full bg-transparent">
+          <div
+            className="h-full bg-[var(--fg)] transition-[width] duration-150 ease-out"
+            style={{ width: `${scrollProgress}%` }}
+          />
+        </div>
+
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="border-t border-[var(--border)] bg-[var(--bg)] px-5 py-4 space-y-4"
+            >
+              <nav aria-label="Mobile navigation" className="grid grid-cols-1 gap-0.5">
+                {navLinks.map((link) => {
+                  const isActive = activeSection === link.id;
+                  return (
+                    <a
+                      key={link.id}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3 py-2 rounded-md text-[13px] transition-colors ${
+                        isActive
+                          ? 'bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--fg)] font-medium'
+                          : 'text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="font-mono text-[10px] text-[var(--fg-muted)] tabular-nums">
+                          {link.index}
+                        </span>
+                        <span>{link.name}</span>
+                      </span>
+                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[var(--fg)]" />}
+                    </a>
+                  );
+                })}
+              </nav>
+
+              <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between">
+                <div className="flex items-center gap-1">
+                  {socialLinks.map(({ name, url, Icon }) => (
+                    <a
+                      key={name}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={name}
+                      className="w-8 h-8 rounded-md flex items-center justify-center text-[var(--fg-secondary)] hover:text-[var(--fg)] border border-[var(--border)]"
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                    </a>
+                  ))}
+                </div>
+                <span className="text-[11px] font-mono text-[var(--fg-muted)]">
+                  Lucena City, PH
+                </span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   );
 }

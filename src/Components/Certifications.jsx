@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, CheckCircle2, ExternalLink, X, ShieldCheck, Eye } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 
 export default function Certifications() {
   const [activeCert, setActiveCert] = useState(null);
@@ -12,7 +12,7 @@ export default function Certifications() {
       date: '2025',
       image: '/assets/cert1.jpg',
       badge: 'International',
-      description: 'Overseas IT monitoring & virtual training operational support certification.'
+      description: 'Overseas IT monitoring & virtual training operational support certification.',
     },
     {
       title: 'UI Interface Design - TESDA',
@@ -20,7 +20,7 @@ export default function Certifications() {
       date: '2025',
       image: '/assets/cert2.jpg',
       badge: 'UI/UX Design',
-      description: 'National certification in User Interface & Experience principles.'
+      description: 'National certification in User Interface & Experience principles.',
     },
     {
       title: 'Introduction to Java',
@@ -28,7 +28,7 @@ export default function Certifications() {
       date: '2024',
       image: '/assets/cert3.jpg',
       badge: 'Programming',
-      description: 'Core Object-Oriented Programming and Java algorithms.'
+      description: 'Core Object-Oriented Programming and Java algorithms.',
     },
     {
       title: 'Introduction to HTML & Web',
@@ -36,136 +36,163 @@ export default function Certifications() {
       date: '2024',
       image: '/assets/cert4.jpg',
       badge: 'Frontend',
-      description: 'Semantic HTML5 structure and web standards.'
-    }
+      description: 'Semantic HTML5 structure and web standards.',
+    },
   ];
 
+  useEffect(() => {
+    if (!activeCert) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveCert(null);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeCert]);
+
   return (
-    <section id="certifications" className="py-24 px-6 relative">
-      <div className="max-w-6xl mx-auto space-y-12">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center space-y-3 font-sans"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-blue-400 font-mono">
-            <Award className="w-3.5 h-3.5" />
-            <span>Credentials</span>
+    <section id="certifications" className="py-14 border-b border-[var(--border)]">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="space-y-8"
+      >
+        {/* Section Header */}
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2.5 mono-label">
+              <span className="text-[var(--fg)]">03</span>
+              <span className="w-4 h-px bg-[var(--border-strong)]" />
+              <span>Credentials</span>
+            </div>
+            <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[var(--fg)]">
+              Verified certifications
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Verified <span className="text-gradient-primary">Certifications</span>
-          </h2>
-          <p className="text-sm max-w-xl mx-auto text-slate-600 dark:text-slate-400 font-medium">
-            Industry accreditations and formal training certifications earned across my career.
+          <p className="text-[11.5px] font-mono text-[var(--fg-muted)]">
+            Click any entry to inspect
           </p>
-        </motion.div>
+        </div>
 
-        {/* Certifications Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {certs.map((cert, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+        {/* Compact 2×2 Grid */}
+        <div className="grid sm:grid-cols-2 gap-4">
+          {certs.map((cert) => (
+            <button
+              key={cert.title}
+              type="button"
               onClick={() => setActiveCert(cert)}
-              className="group glass-card glass-card-hover rounded-2xl border border-blue-500/20 overflow-hidden flex flex-col justify-between cursor-pointer font-sans"
+              className="group text-left rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] transition-colors overflow-hidden flex flex-col cursor-pointer"
             >
-              <div>
-                {/* Certificate Image Preview Window */}
-                <div className="aspect-[4/3] overflow-hidden relative border-b border-blue-500/20 bg-slate-950">
-                  <img
-                    src={cert.image}
-                    alt={cert.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
-                  />
-                  <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                    <span className="px-3 py-1.5 rounded-xl bg-slate-900/90 text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 shadow-lg font-mono">
-                      <Eye size={14} className="text-blue-400" /> Inspect Credential
-                    </span>
-                  </div>
-                  
-                  {/* Category Pill Overlay - Fixed Dark Backdrop Glass container */}
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-white/20 backdrop-blur-md text-[10px] font-bold text-white shadow-lg font-mono">
-                    {cert.badge}
-                  </div>
-                </div>
+              {/* Thumbnail */}
+              <div className="aspect-[16/9] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-elevated)] relative">
+                <img
+                  src={cert.image}
+                  alt={cert.title}
+                  className="w-full h-full object-cover media-editorial group-hover:scale-[1.03]"
+                />
+                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[var(--bg)]/90 border border-[var(--border)] text-[10px] font-mono uppercase tracking-[0.05em] text-[var(--fg)] backdrop-blur-sm">
+                  {cert.badge}
+                </span>
+              </div>
 
-                {/* Content */}
-                <div className="p-5 space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400 font-semibold font-mono">
-                    <ShieldCheck size={14} />
-                    <span>{cert.issuer}</span>
+              {/* Meta & Copy */}
+              <div className="p-4 flex-1 flex flex-col justify-between gap-3 w-full">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[var(--fg-muted)]">
+                    <span className="truncate">{cert.issuer}</span>
+                    <span className="tabular-nums shrink-0">{cert.date}</span>
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors">
+                  <h3 className="text-[13.5px] font-medium tracking-[-0.01em] text-[var(--fg)] leading-snug">
                     {cert.title}
                   </h3>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 font-normal">
+                  <p className="text-[12px] text-[var(--fg-secondary)] leading-relaxed line-clamp-2">
                     {cert.description}
                   </p>
                 </div>
-              </div>
 
-              {/* Footer */}
-              <div className="px-5 py-3 border-t border-slate-200 dark:border-blue-500/10 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 font-semibold font-mono">
-                <span>Issued {cert.date}</span>
-                <span className="text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform">
-                  View →
-                </span>
+                <div className="pt-2.5 border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono text-[var(--fg-muted)] group-hover:text-[var(--fg)] transition-colors">
+                  <span>Inspect credential</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
               </div>
-            </motion.div>
+            </button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
-      {/* Certificate Lightbox Modal */}
+      {/* Minimalist Lightbox Modal */}
       <AnimatePresence>
         {activeCert && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
             onClick={() => setActiveCert(null)}
-            className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center font-sans"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeCert.title}
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center"
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.97, opacity: 0, y: 8 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.97, opacity: 0, y: 8 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-3xl w-full glass-card rounded-3xl p-6 border border-blue-500/30 shadow-2xl space-y-4 relative"
+              className="max-w-3xl w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] overflow-hidden"
             >
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">{activeCert.title}</h3>
-                  <p className="text-xs text-blue-600 dark:text-blue-400 font-semibold font-mono">{activeCert.issuer} • {activeCert.date}</p>
+              {/* Modal Header */}
+              <div className="px-5 py-3.5 border-b border-[var(--border)] flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--fg)] truncate">
+                    {activeCert.title}
+                  </h3>
+                  <p className="text-[11px] font-mono text-[var(--fg-muted)] mt-0.5">
+                    {activeCert.issuer} · {activeCert.date} · {activeCert.badge}
+                  </p>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setActiveCert(null)}
-                  className="p-2 rounded-xl bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-blue-500/20 text-slate-700 dark:text-slate-300 hover:text-blue-600 transition-colors"
+                  aria-label="Close preview"
+                  className="w-7 h-7 rounded-md border border-[var(--border)] text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--bg-hover)] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                 >
-                  <X size={18} />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="rounded-2xl overflow-hidden border border-blue-500/20 max-h-[70vh] bg-black">
-                <img
-                  src={activeCert.image}
-                  alt={activeCert.title}
-                  className="w-full h-full object-contain"
-                />
+              {/* Image Body */}
+              <div className="p-4 bg-[var(--bg-subtle)]">
+                <div className="rounded-lg overflow-hidden border border-[var(--border)] bg-black max-h-[68vh] flex items-center justify-center">
+                  <img
+                    src={activeCert.image}
+                    alt={activeCert.title}
+                    className="w-full h-full max-h-[68vh] object-contain"
+                  />
+                </div>
               </div>
 
-              <div className="flex justify-end">
+              {/* Modal Footer */}
+              <div className="px-5 py-3 border-t border-[var(--border)] flex items-center justify-between gap-4">
+                <p className="text-[12px] text-[var(--fg-secondary)] truncate">
+                  {activeCert.description}
+                </p>
                 <button
+                  type="button"
                   onClick={() => setActiveCert(null)}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors font-mono"
+                  className="btn-mono-secondary px-3 py-1.5 rounded-md text-[11px] font-mono shrink-0 cursor-pointer"
                 >
-                  Close Preview
+                  Close · Esc
                 </button>
               </div>
             </motion.div>

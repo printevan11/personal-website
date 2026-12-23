@@ -1,6 +1,23 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Phone, Copy, Check, Send, MessageSquare, Sparkles } from 'lucide-react';
+import { Mail, Phone, Copy, Check, Send, Github, Figma, Palette, ArrowUpRight } from 'lucide-react';
+
+function FacebookIcon({ className = 'w-3.5 h-3.5' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
 
 export default function Contact() {
   const [copiedText, setCopiedText] = useState(null);
@@ -11,9 +28,11 @@ export default function Contact() {
   const phone = '+63 918 325 0603';
 
   const handleCopy = (text, type) => {
-    navigator.clipboard.writeText(text);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+    }
     setCopiedText(type);
-    setTimeout(() => setCopiedText(null), 2500);
+    setTimeout(() => setCopiedText(null), 2400);
   };
 
   const handleSubmit = (e) => {
@@ -26,229 +45,272 @@ export default function Contact() {
   };
 
   const socialLinks = [
-    { name: 'GitHub', url: 'https://github.com/printevan11', img: '/assets/github.png' },
-    { name: 'Facebook', url: 'https://facebook.com', img: '/assets/facebook.webp' },
-    { name: 'Figma', url: 'https://figma.com', img: '/assets/figma-1.png' },
+    { name: 'GitHub', url: 'https://github.com/printevan11', Icon: Github },
+    { name: 'Behance', url: 'https://www.behance.net/evanroitabar1', Icon: Palette },
+    { name: 'Facebook', url: 'https://facebook.com', Icon: FacebookIcon },
+    { name: 'Figma', url: 'https://figma.com', Icon: Figma },
   ];
 
   return (
     <>
-      {/* Toast Notification */}
+      {/* Minimal Toast Notification */}
       <AnimatePresence>
         {copiedText && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.9 }}
-            className="fixed bottom-8 right-8 z-50 glass-card px-5 py-3 rounded-2xl border border-blue-500/40 text-xs font-semibold shadow-2xl flex items-center gap-2.5 backdrop-blur-xl"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.18 }}
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-6 right-6 z-50 px-3.5 py-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] text-[11.5px] font-mono text-[var(--fg)] flex items-center gap-2 shadow-sm"
           >
-            <div className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 flex items-center justify-center">
-              <Check size={14} />
-            </div>
-            <span>Copied {copiedText === 'email' ? 'Email Address' : 'Phone Number'} to Clipboard!</span>
+            <Check className="w-3.5 h-3.5 text-emerald-500" />
+            <span>
+              Copied {copiedText === 'email' ? 'email address' : 'phone number'}
+            </span>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <section id="contact" className="py-24 px-6 relative">
-        <div className="max-w-6xl mx-auto space-y-16">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center space-y-3 font-sans"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold uppercase tracking-widest text-blue-500 dark:text-blue-400 font-mono">
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>Let's Build Together</span>
+      <section id="contact" className="pt-14 pb-8">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-8"
+        >
+          {/* Section Header */}
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2.5 mono-label">
+                <span className="text-[var(--fg)]">07</span>
+                <span className="w-4 h-px bg-[var(--border-strong)]" />
+                <span>Contact</span>
+              </div>
+              <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[var(--fg)]">
+                Get in touch
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-              Get In <span className="text-gradient-primary">Touch</span>
-            </h2>
-            <p className="text-sm max-w-xl mx-auto opacity-75">
-              Have a project in mind, an open engineering role, or just want to connect? Drop a line below.
-            </p>
-          </motion.div>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            {/* Contact Quick Info Cards */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-5 space-y-6 font-sans"
-            >
-              <div className="glass-card rounded-3xl p-6 sm:p-8 border border-blue-500/20 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-500 dark:text-emerald-400 font-mono">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Available for Hire & Contracting</span>
-                </div>
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--fg-secondary)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span>Available for hire & contracting</span>
+            </div>
+          </div>
 
-                <div className="space-y-2">
-                  <h3 className="text-xl font-bold tracking-tight">Direct Contact Details</h3>
-                  <p className="text-xs opacity-75 leading-relaxed">
-                    Click any card below to instantly copy details to your clipboard.
-                  </p>
-                </div>
+          <p className="text-[13.5px] text-[var(--fg-secondary)] leading-[1.65] max-w-[56ch]">
+            Have a project in mind, an open engineering role, or just want to connect? Copy a direct contact below or send a message.
+          </p>
 
-                <div className="space-y-3">
-                  {/* Email Card */}
-                  <div
-                    onClick={() => handleCopy(email, 'email')}
-                    className="p-4 rounded-2xl glass-card border border-blue-500/10 hover:border-blue-500/40 transition-all cursor-pointer flex items-center justify-between group"
-                  >
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500 dark:text-blue-400 shrink-0">
-                        <Mail size={18} />
-                      </div>
-                      <div>
-                        <span className="text-[10px] opacity-60 uppercase tracking-wider font-semibold block font-mono">Email</span>
-                        <span className="text-xs font-bold font-mono group-hover:text-blue-500 transition-colors">
-                          {email}
-                        </span>
-                      </div>
+          {/* 2-Column Compact Contact Grid */}
+          <div className="grid md:grid-cols-12 gap-6 items-start">
+            {/* Left Direct Details */}
+            <div className="md:col-span-5 space-y-5">
+              <div className="border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] divide-y divide-[var(--border)] overflow-hidden">
+                {/* Email Row */}
+                <button
+                  type="button"
+                  onClick={() => handleCopy(email, 'email')}
+                  className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-[var(--bg-elevated)] transition-colors group cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Mail className="w-3.5 h-3.5 text-[var(--fg-muted)] shrink-0" />
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--fg-muted)]">
+                        Email
+                      </span>
+                      <span className="block text-[12px] font-mono text-[var(--fg)] truncate mt-0.5">
+                        {email}
+                      </span>
                     </div>
-                    <Copy size={16} className="opacity-50 group-hover:opacity-100 transition-colors" />
                   </div>
+                  <span className="text-[var(--fg-muted)] group-hover:text-[var(--fg)] transition-colors shrink-0">
+                    {copiedText === 'email' ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </span>
+                </button>
 
-                  {/* Phone Card */}
-                  <div
-                    onClick={() => handleCopy(phone, 'phone')}
-                    className="p-4 rounded-2xl glass-card border border-blue-500/10 hover:border-blue-500/40 transition-all cursor-pointer flex items-center justify-between group"
-                  >
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500 dark:text-cyan-400 shrink-0">
-                        <Phone size={18} />
-                      </div>
-                      <div>
-                        <span className="text-[10px] opacity-60 uppercase tracking-wider font-semibold block font-mono">Phone / Mobile</span>
-                        <span className="text-xs font-bold font-mono group-hover:text-blue-500 transition-colors">
-                          {phone}
-                        </span>
-                      </div>
+                {/* Phone Row */}
+                <button
+                  type="button"
+                  onClick={() => handleCopy(phone, 'phone')}
+                  className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-[var(--bg-elevated)] transition-colors group cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Phone className="w-3.5 h-3.5 text-[var(--fg-muted)] shrink-0" />
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--fg-muted)]">
+                        Phone / Mobile
+                      </span>
+                      <span className="block text-[12px] font-mono tabular-nums text-[var(--fg)] truncate mt-0.5">
+                        {phone}
+                      </span>
                     </div>
-                    <Copy size={16} className="opacity-50 group-hover:opacity-100 transition-colors" />
                   </div>
-                </div>
+                  <span className="text-[var(--fg-muted)] group-hover:text-[var(--fg)] transition-colors shrink-0">
+                    {copiedText === 'phone' ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </span>
+                </button>
+              </div>
 
-                <div className="pt-2">
-                  <span className="text-xs font-semibold block mb-3 opacity-80 font-mono">Connect on Socials:</span>
-                  <div className="flex items-center gap-3">
-                    {socialLinks.map((social) => (
-                      <a
-                        key={social.name}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 py-2.5 px-3 rounded-xl glass-card border border-blue-500/10 flex items-center justify-center gap-2 text-xs font-medium hover:border-blue-500/40 transition-all"
-                      >
-                        <img src={social.img} alt={social.name} className="w-4 h-4 object-contain" />
-                        <span>{social.name}</span>
-                      </a>
-                    ))}
-                  </div>
+              {/* Social Links List */}
+              <div className="space-y-2">
+                <div className="mono-label px-1">Socials</div>
+                <div className="border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] divide-y divide-[var(--border)] overflow-hidden">
+                  {socialLinks.map(({ name, url, Icon }) => (
+                    <a
+                      key={name}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 flex items-center justify-between text-[12.5px] text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--bg-elevated)] transition-colors group"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Icon className="w-3.5 h-3.5 text-[var(--fg-muted)] group-hover:text-[var(--fg)] transition-colors" />
+                        <span>{name}</span>
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--fg-muted)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--fg)] transition-all" />
+                    </a>
+                  ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Interactive Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-7 font-sans"
-            >
-              <div className="glass-card rounded-3xl p-6 sm:p-8 border border-blue-500/20 space-y-6">
-                <div className="space-y-1">
-                  <h3 className="text-xl font-bold tracking-tight">Send a Direct Message</h3>
-                  <p className="text-xs opacity-75">Fill out the form below and I will get back to you within 24 hours.</p>
-                </div>
-
+            {/* Right Minimal Message Form */}
+            <div className="md:col-span-7">
+              <div className="border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] p-5">
                 {formSubmitted ? (
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="p-8 rounded-2xl bg-blue-500/10 border border-blue-500/30 text-center space-y-3"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="py-12 text-center space-y-2.5"
                   >
-                    <div className="w-12 h-12 rounded-full bg-blue-500/20 text-blue-500 dark:text-blue-400 flex items-center justify-center mx-auto">
-                      <Sparkles size={24} />
+                    <div className="w-9 h-9 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] flex items-center justify-center mx-auto">
+                      <Check className="w-4 h-4 text-emerald-500" />
                     </div>
-                    <h4 className="text-base font-bold">Message Sent Successfully!</h4>
-                    <p className="text-xs opacity-80">Thank you for reaching out. I'll get back to you shortly.</p>
+                    <h3 className="text-[14px] font-semibold text-[var(--fg)]">
+                      Message sent
+                    </h3>
+                    <p className="text-[12px] text-[var(--fg-secondary)]">
+                      Thank you for reaching out. I'll get back to you within 24 hours.
+                    </p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="grid sm:grid-cols-2 gap-3.5">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold">Your Name</label>
+                        <label
+                          htmlFor="contact-name"
+                          className="block font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--fg-muted)]"
+                        >
+                          Your Name
+                        </label>
                         <input
+                          id="contact-name"
                           type="text"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          placeholder="e.g. Sarah Jenkins"
-                          className="w-full px-4 py-3 rounded-xl bg-slate-900/40 dark:bg-slate-950/80 border border-blue-500/20 text-xs placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                          placeholder="Sarah Jenkins"
+                          className="w-full px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--bg)] text-[12.5px] text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:outline-none focus:border-[var(--fg)] transition-colors"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold">Your Email</label>
+                        <label
+                          htmlFor="contact-email"
+                          className="block font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--fg-muted)]"
+                        >
+                          Your Email
+                        </label>
                         <input
+                          id="contact-email"
                           type="email"
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="e.g. sarah@company.com"
-                          className="w-full px-4 py-3 rounded-xl bg-slate-900/40 dark:bg-slate-950/80 border border-blue-500/20 text-xs placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                          placeholder="sarah@company.com"
+                          className="w-full px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--bg)] text-[12.5px] text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:outline-none focus:border-[var(--fg)] transition-colors"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold">Message</label>
+                      <label
+                        htmlFor="contact-message"
+                        className="block font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--fg-muted)]"
+                      >
+                        Message
+                      </label>
                       <textarea
+                        id="contact-message"
                         required
                         rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Tell me about your project, timeline, or engineering position..."
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900/40 dark:bg-slate-950/80 border border-blue-500/20 text-xs placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                        className="w-full px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--bg)] text-[12.5px] text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:outline-none focus:border-[var(--fg)] transition-colors resize-none"
                       />
                     </div>
 
-                    <button
-                      type="submit"
-                      className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.01] font-mono"
-                    >
-                      <Send size={14} />
-                      <span>Send Message</span>
-                    </button>
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <span className="text-[11px] font-mono text-[var(--fg-muted)]">
+                        Replies within 24 hours
+                      </span>
+                      <button
+                        type="submit"
+                        className="btn-mono-primary px-4 py-2 rounded-md text-[12px] font-mono cursor-pointer"
+                      >
+                        <Send className="w-3 h-3" />
+                        <span>Send message</span>
+                      </button>
+                    </div>
                   </form>
                 )}
               </div>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Minimalist SaaS Footer */}
-          <footer className="pt-12 border-t border-blue-500/10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs opacity-75 font-medium font-sans">
-            <div className="flex items-center gap-3">
-              <span className="font-bold tracking-wider font-mono text-blue-500 dark:text-blue-400">&lt;ERT /&gt;</span>
-              <span>© {new Date().getFullYear()} Evan Roi Tabar. Built with React, Tailwind CSS & Vite.</span>
+          {/* Minimalist Footer */}
+          <footer className="pt-8 mt-6 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] font-mono text-[var(--fg-muted)]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="text-[var(--fg)] font-medium">&lt;ERT /&gt;</span>
+              <span>© {new Date().getFullYear()} Evan Roi Tabar</span>
+              <span className="hidden sm:inline">·</span>
+              <span>React · Tailwind · Vite</span>
             </div>
 
-            <div className="flex items-center gap-6 font-sans">
-              <a href="#about" className="hover:text-blue-500 transition-colors">About</a>
-              <a href="#skills" className="hover:text-blue-500 transition-colors">Skills</a>
-              <a href="#experience" className="hover:text-blue-500 transition-colors">Experience</a>
-              <a href="#work" className="hover:text-blue-500 transition-colors">Work</a>
-              <a href="#contact" className="hover:text-blue-500 transition-colors">Contact</a>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <a href="#about" className="hover:text-[var(--fg)] transition-colors">
+                About
+              </a>
+              <a href="#skills" className="hover:text-[var(--fg)] transition-colors">
+                Skills
+              </a>
+              <a href="#experience" className="hover:text-[var(--fg)] transition-colors">
+                Experience
+              </a>
+              <a href="#work" className="hover:text-[var(--fg)] transition-colors">
+                Work
+              </a>
+              <a href="#behance" className="hover:text-[var(--fg)] transition-colors">
+                Behance
+              </a>
+              <a href="#contact" className="hover:text-[var(--fg)] transition-colors">
+                Contact
+              </a>
             </div>
           </footer>
-        </div>
+        </motion.div>
       </section>
     </>
   );

@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
-export default function About() {
+export default function About({ onNavigate }) {
   const highlights = [
     { index: '01', title: 'B.S. Information Technology', subtitle: 'CSTC Sariaya, Quezon' },
     { index: '02', title: 'Full-Stack Web Developer', subtitle: 'React, Node, Express, SQL/Mongo' },
     { index: '03', title: 'UI/UX Engineer', subtitle: 'Figma to Pixel-Perfect Code' },
-    { index: '04', title: 'IT Support & Systems', subtitle: 'Overseas Singapore Internship' },
   ];
 
   return (
@@ -87,7 +86,8 @@ export default function About() {
                 Ready for new projects & collaborations
               </span>
               <a
-                href="#contact"
+                href="/contact"
+                onClick={(e) => onNavigate?.('contact', e)}
                 className="inline-flex items-center gap-1 font-mono text-[11.5px] text-[var(--fg)] hover:opacity-75 transition-opacity group"
               >
                 <span>Let's talk</span>
@@ -97,18 +97,12 @@ export default function About() {
           </div>
         </div>
 
-        {/* Hairline 2×2 Highlights Matrix */}
-        <div className="grid sm:grid-cols-2 border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] overflow-hidden">
-          {highlights.map((item, idx) => (
+        {/* Hairline 3-Column Highlights Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] overflow-hidden">
+          {highlights.map((item) => (
             <div
               key={item.title}
-              className={`px-4 py-3.5 flex items-baseline gap-3.5 border-[var(--border)] ${
-                idx < 2 ? 'border-b' : ''
-              } ${
-                idx === 2 ? 'border-b sm:border-b-0' : ''
-              } ${
-                idx % 2 === 1 ? 'sm:border-l' : ''
-              }`}
+              className="px-4 py-3.5 flex items-baseline gap-3"
             >
               <span className="font-mono text-[10px] text-[var(--fg-muted)] tabular-nums shrink-0">
                 {item.index}

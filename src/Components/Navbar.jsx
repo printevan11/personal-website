@@ -31,14 +31,15 @@ function FacebookIcon({ className = 'w-3.5 h-3.5' }) {
 }
 
 const navLinks = [
-  { id: 'overview', index: '00', name: 'Overview', href: '#overview' },
-  { id: 'about', index: '01', name: 'About', href: '#about' },
-  { id: 'skills', index: '02', name: 'Skills', href: '#skills' },
-  { id: 'certifications', index: '03', name: 'Credentials', href: '#certifications' },
-  { id: 'experience', index: '04', name: 'Experience', href: '#experience' },
-  { id: 'work', index: '05', name: 'Work', href: '#work' },
-  { id: 'behance', index: '06', name: 'Behance', href: '#behance' },
-  { id: 'contact', index: '07', name: 'Contact', href: '#contact' },
+  { id: 'overview', index: '00', name: 'Overview', href: '/' },
+  { id: 'about', index: '01', name: 'About', href: '/about' },
+  { id: 'skills', index: '02', name: 'Skills', href: '/skills' },
+  { id: 'certifications', index: '03', name: 'Credentials', href: '/certifications' },
+  { id: 'experience', index: '04', name: 'Experience', href: '/experience' },
+  { id: 'work', index: '05', name: 'Work', href: '/work' },
+  { id: 'behance', index: '06', name: 'Behance', href: '/behance' },
+  { id: 'gear', index: '07', name: 'Gear', href: '/gear' },
+  { id: 'contact', index: '08', name: 'Contact', href: '/contact' },
 ];
 
 const socialLinks = [
@@ -52,6 +53,7 @@ export default function Navbar({
   mobileMenuOpen,
   setMobileMenuOpen,
   activeSection,
+  onNavigate,
   darkMode,
   setDarkMode,
 }) {
@@ -89,7 +91,11 @@ export default function Navbar({
       <aside className="hidden lg:flex lg:flex-col lg:justify-between lg:w-[228px] lg:shrink-0 lg:sticky lg:top-0 lg:h-screen py-10 pr-7 border-r border-[var(--border)] select-none">
         <div className="space-y-8">
           {/* Identity Block */}
-          <a href="#overview" className="block group space-y-3">
+          <a
+            href="/"
+            onClick={(e) => onNavigate?.('overview', e)}
+            className="block group space-y-3"
+          >
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg overflow-hidden border border-[var(--border)] shrink-0 bg-[var(--bg-subtle)]">
                 <img
@@ -132,6 +138,7 @@ export default function Navbar({
                 <a
                   key={link.id}
                   href={link.href}
+                  onClick={(e) => onNavigate?.(link.id, e)}
                   className={`relative flex items-center justify-between px-2.5 py-1.5 rounded-md text-[12.5px] transition-colors ${
                     isActive
                       ? 'text-[var(--fg)] font-medium'
@@ -228,7 +235,11 @@ export default function Navbar({
       {/* ── Mobile / Tablet Minimal Top Header ── */}
       <header className="lg:hidden fixed top-0 left-0 right-0 z-40 border-b border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur-md">
         <div className="h-14 px-5 flex items-center justify-between">
-          <a href="#overview" className="flex items-center gap-2.5">
+          <a
+            href="/"
+            onClick={(e) => onNavigate?.('overview', e)}
+            className="flex items-center gap-2.5"
+          >
             <div className="w-7 h-7 rounded-md overflow-hidden border border-[var(--border)] shrink-0">
               <img
                 src="/assets/profile.jpg"
@@ -301,7 +312,10 @@ export default function Navbar({
                     <a
                       key={link.id}
                       href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) => {
+                        setMobileMenuOpen(false);
+                        onNavigate?.(link.id, e);
+                      }}
                       className={`flex items-center justify-between px-3 py-2 rounded-md text-[13px] transition-colors ${
                         isActive
                           ? 'bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--fg)] font-medium'

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, MapPin } from 'lucide-react';
 import Navbar from './Navbar';
@@ -8,6 +8,7 @@ import Certifications from './Certifications';
 import Experience from './Experience';
 import Work from './Work';
 import Behance from './Behance';
+import Gear from './Gear';
 import Contact from './Contact';
 
 const SECTION_IDS = [
@@ -18,12 +19,36 @@ const SECTION_IDS = [
   'experience',
   'work',
   'behance',
+  'gear',
   'contact',
 ];
 
+function getSectionFromPath(pathname) {
+  const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (!clean || clean === 'overview') return 'overview';
+  if (clean === 'credentials') return 'certifications';
+  if (SECTION_IDS.includes(clean)) return clean;
+  return null;
+}
+
+function getPathForSection(sectionId) {
+  return sectionId === 'overview' ? '/' : `/${sectionId}`;
+}
+
 export default function Front() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('overview');
+  const [activeSection, setActiveSection] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const fromPath = getSectionFromPath(window.location.pathname);
+      if (fromPath) return fromPath;
+      const fromHash = getSectionFromPath(window.location.hash.replace(/^#/, ''));
+      if (fromHash) return fromHash;
+    }
+    return 'overview';
+  });
+
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollLockTimerRef = useRef(null);
 
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -52,33 +77,113 @@ export default function Front() {
     }
   }, [darkMode]);
 
+  const scrollToSection = useCallback((sectionId, behavior = 'smooth') => {
+    isProgrammaticScrollRef.current = true;
+    if (scrollLockTimerRef.current) clearTimeout(scrollLockTimerRef.current);
+
+    if (sectionId === 'overview') {
+      window.scrollTo({ top: 0, behavior });
+    } else {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior, block: 'start' });
+      }
+    }
+
+    scrollLockTimerRef.current = setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, behavior === 'smooth' ? 700 : 120);
+  }, []);
+
+  const navigateToSection = useCallback(
+    (sectionId, e) => {
+      // Allow Ctrl/Cmd/Shift/middle-click to open link naturally in new tab
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) {
+        return;
+      }
+      if (e) e.preventDefault();
+
+      const targetId = SECTION_IDS.includes(sectionId) ? sectionId : 'overview';
+      const nextPath = getPathForSection(targetId);
+
+      if (window.location.pathname !== nextPath || window.location.hash) {
+        window.history.pushState(null, '', nextPath);
+      }
+
+      setActiveSection(targetId);
+      setMobileMenuOpen(false);
+      scrollToSection(targetId, 'smooth');
+    },
+    [scrollToSection]
+  );
+
+  // Sync initial route (direct visit to /gear, /about, or legacy /#gear) and back/forward navigation
   useEffect(() => {
+    const initialHash = window.location.hash.replace(/^#/, '');
+    const fromPath = getSectionFromPath(window.location.pathname);
+    const fromHash = initialHash ? getSectionFromPath(initialHash) : null;
+    const initialSection = fromHash || fromPath;
+
+    if (initialSection && initialSection !== 'overview') {
+      const cleanPath = getPathForSection(initialSection);
+      if (window.location.pathname !== cleanPath || window.location.hash) {
+        window.history.replaceState(null, '', cleanPath);
+      }
+      // Wait for first paint so layout heights are settled before jumping
+      requestAnimationFrame(() => {
+        scrollToSection(initialSection, 'auto');
+      });
+    } else if (window.location.hash) {
+      window.history.replaceState(null, '', '/');
+    }
+
+    const handlePopState = () => {
+      const section = getSectionFromPath(window.location.pathname) || 'overview';
+      setActiveSection(section);
+      scrollToSection(section, 'smooth');
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      if (scrollLockTimerRef.current) clearTimeout(scrollLockTimerRef.current);
+    };
+  }, [scrollToSection]);
+
+  // Scroll-spy that also keeps the URL path clean and synced (no hash)
+  useEffect(() => {
+    let lastPath = window.location.pathname;
+
     const handleScroll = () => {
+      if (isProgrammaticScrollRef.current) return;
+
       const scrollPosition = window.scrollY + 180;
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
 
-      if (window.scrollY < 100) {
-        setActiveSection('overview');
-        return;
-      }
-
-      if (window.scrollY + windowHeight >= documentHeight - 60) {
-        setActiveSection('contact');
-        return;
-      }
-
       let current = 'overview';
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && scrollPosition >= el.offsetTop) {
-          current = id;
+      if (window.scrollY < 100) {
+        current = 'overview';
+      } else if (window.scrollY + windowHeight >= documentHeight - 60) {
+        current = 'contact';
+      } else {
+        for (const id of SECTION_IDS) {
+          const el = document.getElementById(id);
+          if (el && scrollPosition >= el.offsetTop) {
+            current = id;
+          }
         }
       }
+
       setActiveSection(current);
+
+      const desiredPath = getPathForSection(current);
+      if (lastPath !== desiredPath || window.location.hash) {
+        lastPath = desiredPath;
+        window.history.replaceState(null, '', desiredPath);
+      }
     };
 
-    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -86,7 +191,6 @@ export default function Front() {
   const stats = [
     { label: 'Years Experience', value: '1+' },
     { label: 'Apps & Projects', value: '15+' },
-    { label: 'Client Satisfaction', value: '100%' },
     { label: 'Based In', value: 'Lucena, PH' },
   ];
 
@@ -105,6 +209,7 @@ export default function Front() {
             mobileMenuOpen={mobileMenuOpen}
             setMobileMenuOpen={setMobileMenuOpen}
             activeSection={activeSection}
+            onNavigate={navigateToSection}
             darkMode={darkMode}
             setDarkMode={setDarkMode}
           />
@@ -169,7 +274,8 @@ export default function Front() {
                 {/* Compact Action Row */}
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <a
-                    href="#work"
+                    href="/work"
+                    onClick={(e) => navigateToSection('work', e)}
                     className="btn-mono-primary px-3.5 py-2 rounded-md text-[12px] font-medium"
                   >
                     <span>View projects</span>
@@ -177,7 +283,8 @@ export default function Front() {
                   </a>
 
                   <a
-                    href="#contact"
+                    href="/contact"
+                    onClick={(e) => navigateToSection('contact', e)}
                     className="btn-mono-secondary px-3.5 py-2 rounded-md text-[12px] font-medium"
                   >
                     <span>Get in touch</span>
@@ -194,18 +301,9 @@ export default function Front() {
                 </div>
 
                 {/* Integrated Hairline Metrics Strip */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] overflow-hidden">
-                  {stats.map((stat, idx) => (
-                    <div
-                      key={stat.label}
-                      className={`px-4 py-3 border-[var(--border)] ${
-                        idx < 2 ? 'border-b sm:border-b-0' : ''
-                      } ${
-                        idx % 2 === 1 ? 'border-l' : ''
-                      } ${
-                        idx === 2 ? 'sm:border-l' : ''
-                      }`}
-                    >
+                <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] overflow-hidden">
+                  {stats.map((stat) => (
+                    <div key={stat.label} className="px-4 py-3">
                       <div className="text-[15px] font-semibold font-mono tabular-nums tracking-[-0.02em] text-[var(--fg)]">
                         {stat.value}
                       </div>
@@ -219,13 +317,14 @@ export default function Front() {
             </section>
 
             {/* Remaining Curated Sections */}
-            <About />
+            <About onNavigate={navigateToSection} />
             <Skills />
             <Certifications />
             <Experience />
             <Work />
             <Behance />
-            <Contact />
+            <Gear />
+            <Contact onNavigate={navigateToSection} />
           </main>
         </div>
       </div>

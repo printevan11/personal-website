@@ -21,7 +21,7 @@ function FacebookIcon({ className = 'w-3.5 h-3.5' }) {
 
 const WEB3FORMS_ACCESS_KEY = '24ea29a7-7bb5-4ed9-b287-e595942f09a6';
 
-export default function Contact() {
+export default function Contact({ onNavigate }) {
   const [copiedText, setCopiedText] = useState(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -128,7 +128,7 @@ export default function Contact() {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2.5 mono-label">
-                <span className="text-[var(--fg)]">07</span>
+                <span className="text-[var(--fg)]">08</span>
                 <span className="w-4 h-px bg-[var(--border-strong)]" />
                 <span>Contact</span>
               </div>
@@ -377,22 +377,53 @@ export default function Contact() {
             </div>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <a href="#about" className="hover:text-[var(--fg)] transition-colors">
+              <a
+                href="/about"
+                onClick={(e) => onNavigate?.('about', e)}
+                className="hover:text-[var(--fg)] transition-colors"
+              >
                 About
               </a>
-              <a href="#skills" className="hover:text-[var(--fg)] transition-colors">
+              <a
+                href="/skills"
+                onClick={(e) => onNavigate?.('skills', e)}
+                className="hover:text-[var(--fg)] transition-colors"
+              >
                 Skills
               </a>
-              <a href="#experience" className="hover:text-[var(--fg)] transition-colors">
+              <a
+                href="/experience"
+                onClick={(e) => onNavigate?.('experience', e)}
+                className="hover:text-[var(--fg)] transition-colors"
+              >
                 Experience
               </a>
-              <a href="#work" className="hover:text-[var(--fg)] transition-colors">
+              <a
+                href="/work"
+                onClick={(e) => onNavigate?.('work', e)}
+                className="hover:text-[var(--fg)] transition-colors"
+              >
                 Work
               </a>
-              <a href="#behance" className="hover:text-[var(--fg)] transition-colors">
+              <a
+                href="/behance"
+                onClick={(e) => onNavigate?.('behance', e)}
+                className="hover:text-[var(--fg)] transition-colors"
+              >
                 Behance
               </a>
-              <a href="#contact" className="hover:text-[var(--fg)] transition-colors">
+              <a
+                href="/gear"
+                onClick={(e) => onNavigate?.('gear', e)}
+                className="hover:text-[var(--fg)] transition-colors"
+              >
+                Gear
+              </a>
+              <a
+                href="/contact"
+                onClick={(e) => onNavigate?.('contact', e)}
+                className="hover:text-[var(--fg)] transition-colors"
+              >
                 Contact
               </a>
             </div>
